@@ -1,1 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Garage</title>
+<style>
+:root{--bg:#f4f3fb;--card:#fff;--ink:#151a2c;--mute:#6b7090;--line:#e2e1f0;--pine:#6d4aff;--sun:#f4b400;--field:#f6f5fc;--r:#e5372a;--y:#f4b400;--g:#2fb865}
+@media(prefers-color-scheme:dark){:root{--bg:#090d16;--card:#111a2c;--ink:#eef1fb;--mute:#8c97b5;--line:#1f2a44;--pine:#8b6bff;--field:#0d1424;--g:#34d399}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+header{padding:20px 18px 8px;display:flex;align-items:center;gap:10px}
+header h1{font-size:26px;margin:0;flex:1;letter-spacing:-.5px}
+.back{background:none;border:0;font-size:28px;color:var(--ink);padding:0 6px 0 0;line-height:1}
+main{padding:8px 16px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.car{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.carrow{display:flex;gap:12px;align-items:center}
+.thumb{width:84px;height:64px;border-radius:10px;background:var(--field);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;flex:none}
+.thumb img,.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero{height:190px;border-radius:14px;overflow:hidden;margin-bottom:12px;background:var(--field);display:flex;align-items:center;justify-content:center;font-size:60px;border:1px solid var(--line)}
+.car h3{margin:0 0 2px;font-size:18px}
+.sub{color:var(--mute);font-size:14px}
+.plate{display:inline-block;background:var(--sun);color:#1a1a1a;font-weight:800;letter-spacing:2px;border:2px solid #1a1a1a;border-radius:6px;padding:1px 9px;font-size:13px;margin-top:5px}
+.status{display:flex;align-items:center;gap:9px;margin-top:10px;font-weight:700}
+.light{display:inline-flex;gap:5px;background:#1b1f1e;padding:5px 7px;border-radius:99px}
+.light i{width:14px;height:14px;border-radius:50%;background:#3a403e;display:block}
+.light i.on.r{background:var(--r);box-shadow:0 0 9px var(--r)}.light i.on.y{background:var(--y);box-shadow:0 0 9px var(--y)}.light i.on.g{background:var(--g);box-shadow:0 0 9px var(--g)}
+.st-red{color:var(--r)}.st-yellow{color:#b78600}.st-green{color:#238a4d}
+@media(prefers-color-scheme:dark){.st-yellow{color:#f4c542}.st-green{color:#4fd58a}.st-red{color:#ff7b6b}}
+.why{font-size:13.5px;color:var(--mute);margin-top:4px;display:flex;gap:7px;align-items:flex-start}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}.dot.soon{background:#4a90d9}.dot.red{background:var(--r)}.dot.yellow{background:var(--y)}
+.btn{border:0;border-radius:12px;padding:13px 18px;font:600 16px system-ui,sans-serif;background:var(--pine);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+.btn.bad{background:transparent;color:var(--r);border:1.5px solid var(--r)}
+.btn.block{width:100%}
+.fab{position:fixed;left:16px;right:16px;max-width:608px;margin:auto;bottom:calc(16px + env(safe-area-inset-bottom));box-shadow:0 6px 18px #0004;font-size:17px;padding:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:19px}.stat span{font-size:12.5px;color:var(--mute)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rec{padding:12px 0;border-top:1px solid var(--line)}.rec:first-child{border-top:0}
+.amt{font-weight:700;white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:40px 20px}.empty .big{font-size:56px}
+.sheet-bg{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 12px;font-size:22px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:12px}
+input:focus,textarea:focus{outline:2px solid var(--pine);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px}
+.hint{font-size:12.5px;color:var(--mute);margin-top:4px}.hint.bad{color:var(--r)}
+.acts{display:flex;gap:10px;margin-top:18px}.acts .btn{flex:1}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:20}
+h4{margin:18px 0 8px;font-size:17px}
+.irow{display:grid;grid-template-columns:1fr 96px 38px;gap:8px;margin-bottom:8px}
+.irow2{display:grid;grid-template-columns:1fr 38px;gap:8px;margin-bottom:10px}
+.x{border:0;background:none;color:var(--mute);font-size:18px}
+.seg{grid-column:1/3;display:flex;gap:8px;margin-top:-2px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px;font:inherit;font-size:14px}
+.seg button.on.y{background:var(--y);border-color:var(--y);color:#1a1a1a;font-weight:700}.seg button.on.r{background:var(--r);border-color:var(--r);color:#fff;font-weight:700}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:10px 2px}
+.sch-h{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.sch-h b{font-size:16px}
+.srow{display:flex;gap:12px;align-items:center;padding:9px 0;cursor:pointer}
+.box{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--mute);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;background:transparent;padding:0}
+.box.yellow{border-color:var(--y)}.box.red{border-color:var(--r)}.box.done{background:var(--g);border-color:var(--g)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:16px}.chk input{width:22px;height:22px;padding:0}
+.chip.on{background:var(--pine);color:#fff;border-color:var(--pine)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;display:inline-block}
+.pill.estimate{background:#8884;color:var(--mute)}.pill.progress{background:#f4b40033;color:#9a6f00}.pill.done{background:#2d7a4f22;color:#238a4d}.pill.paid{background:#2fb865;color:#fff}
+.irow .pn{grid-column:1/4;font-size:14px;padding:9px}
+.phs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.ph{position:relative;width:76px;height:76px}.ph img{width:100%;height:100%;object-fit:cover;border-radius:10px}.ph button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg)}
+.card.warn{border-color:var(--y);background:#f4b40022}
+.bar{height:10px;border-radius:5px;background:var(--field);flex:1}.bar span{display:block;height:100%;border-radius:5px;background:var(--pine)}
+.brow{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:14px}.brow b{width:44px}
+a.btn{display:block;text-align:center;text-decoration:none}
+.photo-edit{display:flex;gap:12px;align-items:center}.photo-edit .thumb{width:110px;height:82px}
+.photo-edit .col{display:flex;flex-direction:column;gap:8px}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.btn{background:linear-gradient(135deg,#8b6bff,#5b3fe0)}.btn.alt,.btn.bad{background:transparent}
+.fab{bottom:calc(82px + env(safe-area-inset-bottom));border-radius:99px;padding:18px;font-size:19px}
+.top{padding:22px 18px 10px;display:flex;align-items:center;gap:12px}.top h1{margin:0;font-size:30px;letter-spacing:-.8px}
+.acc{width:9px;height:34px;border-radius:6px;background:linear-gradient(#ff8a4c,#8b6bff)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 6px;text-align:center}.tile b{display:block;font-size:30px}.tile span{font-size:13.5px;color:var(--mute)}
+.srch{display:grid;grid-template-columns:1fr auto;gap:10px;margin:10px 0 16px}.srch>div{position:relative}
+.srch input{border-radius:18px;padding:15px 14px 15px 44px;background:var(--card)}
+.ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.pillbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:0 20px;font:700 16px system-ui,sans-serif}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 12px}.sec b{letter-spacing:.5px;font-size:20px}.sec span{color:var(--mute)}
+.card{border-radius:22px}.car{position:relative;cursor:pointer}
+.thumb{width:104px;height:92px;border-radius:18px;font-size:44px}
+.cinfo{padding-right:42px;min-width:0}.cinfo h3{font-size:21px}
+.pen{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--field);color:var(--mute);font-size:17px}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+#nav button{flex:1;border:0;background:none;color:var(--mute);font:600 12px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}
+#nav button.on{color:var(--pine)}#nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mrow{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}
+.mdot{width:14px;height:14px;border-radius:50%;background:#6b7090;flex:none}.mdot.red{background:var(--r)}.mdot.yellow{background:var(--y)}.mdot.ok{background:var(--g)}
+.chev{margin-left:auto;color:var(--mute);font-size:24px}.chipwrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+/* compact */
+.card{padding:12px 14px;margin-bottom:10px}
+.hero{height:150px;font-size:48px}
+.stat{padding:8px 6px}.stat b{font-size:17px}
+.tile{padding:12px 6px;border-radius:16px}.tile b{font-size:24px}
+.two .btn.alt{padding:10px 8px;font-size:14px}
+.light i{width:12px;height:12px}.status{margin-top:4px}
+.mhead{display:flex;align-items:center;gap:10px}.mhead b{flex:1;font-size:19px}
+.mhead svg{width:28px;height:28px;stroke:var(--pine);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.showall{border:1.5px solid var(--pine);background:transparent;color:var(--ink);border-radius:99px;padding:7px 14px;font:600 14px system-ui,sans-serif}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px}
+.mtile{padding:4px 3px;text-align:center;border-left:1px solid var(--line);cursor:pointer;min-width:0}
+.mtile:nth-child(4n+1){border-left:0}
+.mtile:nth-child(n+5){border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.mtile svg{width:28px;height:28px;stroke:var(--pine);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mtile b{display:block;font-size:12.5px;margin-top:6px;line-height:1.2}
+.mtile span{display:block;font-size:11px;color:var(--mute);margin-top:2px;line-height:1.25}
+.mtile.red svg,.mtile.red span{stroke:var(--r);color:var(--r)}.mtile.yellow svg{stroke:var(--y)}.mtile.yellow span{color:#c99700}
+.topgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.topgrid .hero{position:relative;height:auto;min-height:150px;margin:0;font-size:44px}
+.topgrid .hero img{position:absolute;inset:0}
+.topgrid .card{margin:0}
+.stcard .status{flex-direction:column;align-items:flex-start;gap:8px;margin-top:0;font-size:18px}
+.stcard .why{font-size:12.5px}
+.mtile .n1{color:var(--ink);font-weight:600;font-size:11.5px;margin-top:3px}
+.mtile.red .n1{color:var(--r)}.mtile.yellow .n1{color:#c99700}
+.cnt{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}.cnt.y{background:#f4b40033;color:#c99700}.cnt.g{background:#2fb86522;color:#2fb865}
+.srch2{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.srch2 input{padding:10px 12px;font-size:14px}
+.rrow{border-top:1px solid var(--line)}.srch2+#rlist .rrow:first-child{margin-top:8px}
+.rhead{display:flex;gap:12px;align-items:center;padding:12px 0;cursor:pointer}.rrow.done .rhead b{text-decoration:line-through;opacity:.6}
+.rbody{padding:0 0 12px 26px;font-size:14px}.rbody p{margin:0 0 10px;color:var(--mute)}.rbody p b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="app"></div><nav id="nav"></nav>
+<input type="file" id="pf" accept="image/*" hidden><input type="file" id="pf2" accept="image/*" multiple hidden><input type="file" id="rf" accept=".json,application/json,text/plain" hidden>
+<script src="jspdf.min.js"></script>
+<script>
+const MK='mygarage.meta';
+let meta={biz:{shop:'',phone:'',rate:'',mk:'',tax:'',taxL:false,prefix:'INV-',next:1001},last:0,sort:'attn',notify:false};
+try{const m=JSON.parse(localStorage.getItem(MK)||'{}');Object.assign(meta,m);meta.biz={...{shop:'',phone:'',rate:'',mk:'',tax:'',taxL:false,prefix:'INV-',next:1001},...(m.biz||{})}}catch(e){}
+const saveMeta=()=>{try{localStorage.setItem(MK,JSON.stringify(meta))}catch(e){}};
+const plug=n=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins[n];
+const ago=t=>{if(!t)return 'never';const d=Math.floor((Date.now()-t)/864e5);return d<1?'today':d===1?'yesterday':d<14?d+' days ago':Math.floor(d/7)+' weeks ago'};
+const K='mygarage.v1';
+let cars=[];try{cars=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+cars.forEach(c=>{ // migrate v1 records -> invoices
+  if(c.records&&!c.invoices){c.invoices=c.records.map(r=>({id:r.id,date:r.date,mileage:r.mileage,shop:r.shop,title:r.type,items:[{d:r.type+(r.notes?' - '+r.notes:''),p:r.cost}],recs:[],nextDate:r.nextDate,nextMiles:r.nextMiles}));delete c.records}
+  c.invoices=c.invoices||[];c.invoices.forEach(i=>{i.status=i.status||'paid'});if(+c.mileage&&!c.reads)c.reads=[{m:+c.mileage,d:c.mileageDate||new Date().toISOString().slice(0,10)}]});
+let rt;const save=()=>{try{localStorage.setItem(K,JSON.stringify(cars))}catch(e){toast('Storage full - remove a photo')}clearTimeout(rt);rt=setTimeout(()=>syncReminders(),1500)};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(+n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date().toISOString().slice(0,10);
+const days=d=>Math.round((new Date(d+'T00:00')-new Date().setHours(0,0,0,0))/864e5);
+const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
+const num=n=>(+n).toLocaleString('en-US');
+const carName=c=>c.name||[c.year,c.make,c.model].filter(Boolean).join(' ')||'Untitled car';
+const r2=n=>Math.round(n*100)/100;
+const lineAmt=(it,i)=>r2(it.t==='labor'?((+i.rate>0&&it.h)?(+it.h)*(+i.rate):(+it.p||0)):(+it.p||0)*(1+(+i.mk||0)/100));
+const sums=i=>{let p=0,l=0;(i.items||[]).forEach(x=>{if(x.t==='labor')l+=lineAmt(x,i);else p+=lineAmt(x,i)});return{p,l}};
+const invTax=i=>{const s=sums(i);return r2((s.p+(i.taxL?s.l:0))*(+i.tax||0)/100)};
+const invTotal=i=>{const s=sums(i);return r2(s.p+s.l+invTax(i))};
+const ST={estimate:'Estimate',progress:'In progress',done:'Done',paid:'Paid'};
+const pill=i=>`<span class="pill ${i.status||'done'}">${ST[i.status]||'Done'}</span>`;
+let q='',showParts=false,tab='garage';
+const carTotal=c=>c.invoices.reduce((s,i)=>s+invTotal(i),0);
+const byDate=(a,b)=>b.date.localeCompare(a.date);
+let view=null;
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
 
+/* ---------- mileage estimate ---------- */
+const gap=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+function reads(c){const a=[...(c.reads||[])];c.invoices.forEach(i=>{if(+i.mileage&&i.date)a.push({m:+i.mileage,d:i.date})});Object.values(c.sched||{}).forEach(L=>{if(+L.m&&L.d&&!L.est)a.push({m:+L.m,d:L.d})});return a.sort((x,y)=>x.d.localeCompare(y.d)||x.m-y.m)}
+const lastRead=c=>{const a=reads(c);return a[a.length-1]};
+function refreshMi(c){const l=lastRead(c);if(l){c.mileage=String(l.m);c.mileageDate=l.d}}
+function addRead(c,m,d){if(+m){c.reads=c.reads||[];c.reads.push({m:+m,d});refreshMi(c)}}
+function rate(c){const a=reads(c),p=[];
+  for(let k=1;k<a.length;k++){const g=gap(a[k-1].d,a[k].d);if(g>0&&a[k].m>=a[k-1].m)p.push([a[k].m-a[k-1].m,g])}
+  const t=p.slice(-4),mi=t.reduce((s,x)=>s+x[0],0),dy=t.reduce((s,x)=>s+x[1],0);return dy>=14&&mi>0?Math.min(mi/dy,300):0}
+function est(c){const l=lastRead(c);if(!l)return{mi:+c.mileage||0,est:false,rate:0,age:0};
+  const r=rate(c),age=Math.max(0,-days(l.d)),grow=r?Math.min(age,365)*r:0;
+  return{mi:Math.round(l.m+grow),est:grow>0&&age>=3,rate:r,age,last:l}}
+const curMi=c=>est(c).mi;
+const etaS=t=>{if(!t.eta)return '';const n=(t.eta-Date.now())/864e5;return ' · ~'+t.eta.toLocaleDateString(undefined,n<75?{month:'short',day:'numeric'}:{month:'short',year:'numeric'})};
+const etaD=t=>{if(!t.eta)return '';const n=(t.eta-Date.now())/864e5;return '~'+t.eta.toLocaleDateString(undefined,n<75?{month:'short',day:'numeric'}:{month:'short',year:'numeric'})};
+const soonS=t=>t.enter!=null&&t.enter<=30?` · due soon in ~${Math.max(1,Math.round(t.enter))} day${Math.round(t.enter)>1?'s':''}`:'';
+function dueList(c){const a=c.noSched?[]:scheduleFor(c).filter(it=>sched(c,it).st!=='ok').map(it=>it.n.toLowerCase());c.invoices.forEach(i=>(i.recs||[]).forEach(r=>{if(!r.done&&r.d)a.push(r.d.toLowerCase())}));return a}
+function textTo(c,msg){if(!c.phone)return send(msg);const a=document.createElement('a');a.href='sms:'+c.phone+'?body='+encodeURIComponent(msg);a.click()}
+const greet=c=>`Hi${c.owner?' '+c.owner.split(' ')[0]:''}, this is ${meta.biz.shop||'your mechanic'}.`;
+const carDesc=c=>[c.year,c.make,c.model].filter(Boolean).join(' ')||'car';
+window.askMiles=id=>{const c=cars.find(x=>x.id===id);textTo(c,`${greet(c)} What's the current mileage on your ${carDesc(c)}? I use it to keep your maintenance reminders accurate. Thanks!`)};
+window.remindText=id=>{const c=cars.find(x=>x.id===id),d=dueList(c);
+  textTo(c,d.length?`${greet(c)} Your ${carDesc(c)} is coming due for: ${d.join(', ')}. Want to schedule a time?`:`${greet(c)} Just checking in on your ${carDesc(c)}. Let me know if you need anything!`)};
+window.miSheet=id=>{const c=cars.find(x=>x.id===id),e=est(c);
+  sheet(`<h2>Update mileage</h2><div class="sub">Enter the real odometer reading. Estimates reset from here.</div>
+  ${fld('m_mi','Odometer reading','','number',`inputmode="numeric" placeholder="${e.mi?'Est. '+num(e.mi):''}"`)}${fld('m_d','Date of reading',today(),'date')}
+  <div class="acts"><button class="btn alt" onclick="closeSheet()">Cancel</button><button class="btn" onclick="miSave('${id}')">Save</button></div>`)};
+window.miSave=id=>{const m=val('m_mi');if(!(+m>0))return toast('Enter the mileage');addRead(cars.find(x=>x.id===id),m,val('m_d')||today());save();closeSheet();render();toast('Mileage updated')};
+function miCard(c){const e=est(c),stale=e.age>90;
+  const btns=`<div class="two" style="margin-top:10px"><button class="btn alt" onclick="miSheet('${c.id}')">Update mileage</button><button class="btn alt" onclick="askMiles('${c.id}')">Text for mileage</button></div>`;
+  if(!e.last&&!curMi(c))return `<div class="card warn"><b>No mileage yet</b><div class="sub">Add a reading to start estimates and reminders.</div>${btns}</div>`;
+  return `<div class="card ${stale?'warn':''}"><div class="sub">Mileage${e.est?' (estimated)':''}</div><b style="font-size:20px">${e.est?'~':''}${num(e.mi)} mi</b>
+  <div class="sub">${e.last?`Last confirmed ${num(e.last.m)} mi on ${fmt(e.last.d)}`:''}${e.rate?` · about ${num(Math.round(e.rate*30))} mi/month`:' · need 2+ readings over 2 weeks to estimate'}</div>
+  ${stale?'<div class="why"><span class="dot yellow"></span>This reading is over 3 months old. Ask for a fresh one.</div>':''}${btns}</div>`}
+const mileLine=c=>{const e=est(c);return e.mi?`<div class="sub">📍 ${e.est?'~':''}${num(e.mi)} mi${e.age>90?' · <b>ask for mileage</b>':''}</div>`:''};
+
+/* ---------- scheduled maintenance (typical Toyota Camry schedule) ---------- */
+/* Builds an estimated schedule from the car's decoded specs (engine, fuel, transmission, drive). */
+function buildSched(c){
+  const sp=c.specs||{},make=(c.make||sp.make||'').toLowerCase(),yr=+(c.year||sp.year)||0;
+  const toy=/toyota|lexus|scion/.test(make),fuel=sp.fuel||'',trans=sp.trans||'';
+  const ev=/bev/i.test(sp.elec||'')||(/^electric/i.test(fuel)&&!sp.fuel2);
+  const hyb=!ev&&(/hev/i.test(sp.elec||'')||/electric/i.test(sp.fuel2||''));
+  const diesel=/diesel/i.test(fuel),turbo=/yes/i.test(sp.turbo||''),awd=/awd|4wd|all-wheel|4-wheel/i.test(sp.drive||'');
+  const oil=turbo||(yr&&yr<2010)?5000:toy?(yr>=2018?10000:5000):7500;
+  const L=[];
+  if(!ev)L.push({k:'oil',n:'Oil & filter change',i:oil});
+  L.push({k:'rot',n:'Tire rotation',i:ev?7500:Math.min(oil,7500)});L.push({k:'brk',n:'Brake check',i:ev?7500:Math.min(oil,7500)});
+  L.push({k:'cab',n:'Cabin air filter',i:15000});
+  if(!ev)L.push({k:'air',n:'Engine air filter',i:diesel?20000:30000});
+  L.push({k:'bf',n:'Brake fluid',i:30000});
+  if(!ev){
+    if(/cvt|continuous/i.test(trans))L.push({k:'atf',n:'CVT fluid',i:40000});
+    else if(/dual|dct/i.test(trans))L.push({k:'atf',n:'Dual-clutch fluid',i:40000});
+    else if(/manual|standard/i.test(trans))L.push({k:'atf',n:'Manual transmission fluid',i:60000});
+    else L.push({k:'atf',n:'Transmission fluid',i:60000});
+  }
+  L.push(ev?{k:'cool',n:'Battery & cooling coolant',i:100000}:toy?{k:'cool',n:'Coolant',i:50000,f:100000}:{k:'cool',n:'Coolant',i:60000});
+  if(hyb)L.push(toy?{k:'hv',n:'Hybrid inverter coolant',i:50000,f:100000}:{k:'hv',n:'Hybrid inverter coolant',i:100000});
+  if(!ev&&!diesel)L.push({k:'plug',n:'Spark plugs',i:turbo?60000:toy?120000:100000});
+  if(diesel)L.push({k:'fuel',n:'Fuel filter',i:30000});
+  if(awd)L.push({k:'diff',n:'Transfer case & differential fluid',i:30000});
+  return L;
+}
+const scheduleFor=c=>c.schedule||buildSched(c);
+function specTail(sp){
+  const f=(sp.fuel||'').split(/[ (]/)[0].replace('Gasoline','Gas'),t=sp.trans||'';
+  return [sp.disp&&(+sp.disp).toFixed(1)+'L',sp.cyl&&sp.cyl+'-cyl',/yes/i.test(sp.turbo||'')&&'Turbo',f,/cvt|continuous/i.test(t)?'CVT':/manual|standard/i.test(t)?'Manual':/dual|dct/i.test(t)?'DCT':t&&'Auto',(sp.drive||'').split('/')[0]].filter(Boolean).join(', ')}
+const specLine=sp=>[sp.year,sp.make,sp.model].filter(Boolean).join(' ')+(specTail(sp)?' · '+specTail(sp):'');
+async function decodeVin(v){
+  const r=await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+encodeURIComponent(v)+'?format=json');
+  const x=((await r.json()).Results||[])[0];
+  if(!x||!x.Make)return null;
+  const cap=t=>String(t||'').toLowerCase().replace(/\b\w/g,m=>m.toUpperCase());
+  return{year:x.ModelYear,make:cap(x.Make),model:x.Model,trim:x.Trim,body:x.BodyClass,fuel:x.FuelTypePrimary,fuel2:x.FuelTypeSecondary,cyl:x.EngineCylinders,disp:x.DisplacementL,turbo:x.Turbo,trans:x.TransmissionStyle,drive:x.DriveType,elec:x.ElectrificationLevel};
+}
+function sched(c,it){
+  const E=est(c),m=E.mi,L=(c.sched||{})[it.k],first=it.f||it.i,win=Math.max(500,it.i*.05);
+  const next=L?+L.m+it.i:(m<first?first:Math.floor(m/it.i)*it.i+it.i);
+  const left=m?next-m:null;let st='ok';
+  if(m){if(left<=0)st='red';else if(left<=win)st='yellow'}
+  return{next,left,st,logged:!!L,L,eta:(E.rate&&left>0)?new Date(Date.now()+left/E.rate*864e5):null,enter:(E.rate&&left>win)?(left-win)/E.rate:null};
+}
+let showSched=false;
+
+/* ---------- stoplight ---------- */
+const RANK={green:0,yellow:1,red:2},LABEL={green:'All good',yellow:'Caution',red:'Immediately'};
+function status(c){
+  let lvl='green';const why=[];
+  const up=(l,t)=>{why.push({l,t});if(RANK[l]>RANK[lvl])lvl=l};
+  const dchk=(name,d)=>{if(!d)return;const n=days(d);
+    if(n<0)up('red',`${name} overdue by ${-n} day${-n>1?'s':''}`);
+    else if(n<=30)up('yellow',`${name} in ${n} day${n!==1?'s':''}`)};
+  dchk('Registration',c.regExp);dchk('Insurance',c.insExp);
+  const last=[...c.invoices].sort(byDate)[0];
+  if(last){
+    dchk('Next service',last.nextDate);
+    if(last.nextMiles&&curMi(c)){const left=+last.nextMiles-curMi(c);
+      if(left<=0)up('red',`Service overdue (was due at ${num(last.nextMiles)} mi)`);
+      else if(left<=500)up('yellow',`Service due in ${num(left)} mi`)}
+  }
+  c.invoices.forEach(i=>(i.recs||[]).forEach(r=>{if(!r.done&&r.d)up(r.s==='urgent'?'red':'yellow',r.d)}));
+  const orc=(c.recalls?c.recalls.list:[]).filter(x=>!(c.recallDone||[]).includes(x.id));
+  if(orc.length)up('yellow',`${orc.length} open recall${orc.length>1?'s':''} for this model (verify VIN)`);
+  if(!c.noSched)scheduleFor(c).forEach(it=>{const t=sched(c,it);
+    if(t.st==='red')up('red',`${it.n} overdue by ${num(-t.left)} mi`);
+    else if(t.st==='yellow')up('yellow',`${it.n} due in ${num(t.left)} mi${etaS(t)}`)});
+  if(!c.noSched)scheduleFor(c).forEach(it=>{const t=sched(c,it);
+    if(t.st==='ok'&&t.enter!=null&&t.enter<=7)why.push({l:'soon',t:`${it.n} due-soon range starts in ~${Math.max(1,Math.round(t.enter))} day${Math.round(t.enter)>1?'s':''}`})});
+  why.sort((a,b)=>(RANK[b.l]||0)-(RANK[a.l]||0));
+  return{lvl,why};
+}
+const light=l=>`<span class="light"><i class="${l==='red'?'on r':''}"></i><i class="${l==='yellow'?'on y':''}"></i><i class="${l==='green'?'on g':''}"></i></span>`;
+const badge=l=>`<div class="status st-${l}">${light(l)}<span>${LABEL[l]}</span></div>`;
+
+/* ---------- screens ---------- */
+function card(c){const s=status(c),sub=[c.year,c.make,c.model,c.color].filter(Boolean).join(' ');return `<div class="card car" onclick="open_('${c.id}')">
+  <button class="pen" onclick="event.stopPropagation();carForm('${c.id}')" aria-label="Edit car">✎</button>
+  <div class="carrow"><div class="thumb">${c.photo?`<img src="${c.photo}" alt="">`:'🚗'}</div>
+  <div class="cinfo"><h3>${esc(carName(c))}</h3>${sub&&sub!==carName(c)?`<div class="sub">${esc(sub)}</div>`:''}${c.owner?`<div class="sub">👤 ${esc(c.owner)}</div>`:''}${mileLine(c)}${c.plate?`<span class="plate">${esc(c.plate)}</span>`:''}</div></div>
+  ${badge(s.lvl)}${s.why.slice(0,2).map(w=>`<div class="why"><span class="dot ${w.l}"></span>${esc(w.t)}</div>`).join('')}</div>`}
+function list(){const el=$('#list');if(!el)return;const t=q.toLowerCase().trim();
+  const a=cars.filter(c=>!t||[carName(c),c.make,c.model,c.year,c.vin,c.plate,c.owner,c.phone,c.color].join(' ').toLowerCase().includes(t));
+  const sv=c=>RANK[status(c).lvl];
+  a.sort(meta.sort==='az'?(x,y)=>carName(x).localeCompare(carName(y)):(x,y)=>sv(y)-sv(x)||carName(x).localeCompare(carName(y)));
+  el.innerHTML=a.length?a.map(card).join(''):cars.length?'<div class="empty">No cars match your search.</div>':`<div class="empty"><div class="big">🔧</div><p><b>No cars yet</b><br>Add your first car to start tracking invoices, maintenance and costs.</p></div>`}
+window.sortToggle=()=>{meta.sort=meta.sort==='az'?'attn':'az';saveMeta();render()};
+function renderMain(){
+  const app=$('#app');
+  if(!view){
+    if(tab!=='garage'){app.innerHTML=pageHtml();return}
+    const late=cars.length&&(!meta.last||Date.now()-meta.last>14*864e5);
+    const attn=cars.filter(c=>status(c).lvl!=='green').length,recs=cars.reduce((n,c)=>n+c.invoices.length,0);
+    app.innerHTML=`<header class="top"><span class="acc"></span><h1>My Garage</h1></header><main>`+
+    (cars.length?`<div class="tiles"><div class="tile"><b>${cars.length}</b><span>Vehicles</span></div><div class="tile"><b>${recs}</b><span>Service records</span></div><div class="tile"><b>${attn}</b><span>Need attention</span></div></div>`+
+      (late?`<div class="card warn"><b>Back up your garage</b><div class="sub">Last backup: ${ago(meta.last)}</div><button class="btn block" style="margin-top:10px" onclick="saveBackup()">Back up now</button></div>`:`<div class="sub" style="margin:0 2px 8px">Last backup: ${ago(meta.last)}</div>`)+
+      `<div class="srch"><div><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><input id="q" type="search" placeholder="Search VIN, plate, owner" value="${esc(q)}" oninput="q=this.value;list()"></div><button class="pillbtn" onclick="sortToggle()">${meta.sort==='az'?'A–Z ↓':'Priority ↓'}</button></div><div class="sec"><b>YOUR GARAGE</b><span>${cars.length} saved</span></div>`:'')+
+    `<div id="list"></div></main><button class="btn fab" onclick="carForm()">+&nbsp; Add a vehicle</button>`;
+    list();return;
+  }
+  const c=cars.find(x=>x.id===view);if(!c){view=null;return render()}
+  const s=status(c),invs=[...c.invoices].sort(byDate);
+  const open=[];invs.forEach(i=>(i.recs||[]).forEach(r=>{if(!r.done&&r.d)open.push({i,r})}));
+  const info=[['VIN',c.vin],['Plate',c.plate],['Registration expires',fmt(c.regExp)],['Insurance',[c.insCo,c.insExp&&'expires '+fmt(c.insExp)].filter(Boolean).join(', ')],['Purchase',[c.price&&money(c.price),fmt(c.buyDate)].filter(Boolean).join(' on ')],['Owner',[c.owner,c.phone].filter(Boolean).join(' · ')],['Notes',c.notes]].filter(x=>x[1]);
+  app.innerHTML=`<header><button class="back" onclick="view=null;render()">‹</button><h1>${esc(carName(c))}</h1><button class="chip" onclick="carForm('${c.id}')">Edit</button></header><main>
+  <div class="topgrid"><div class="hero" onclick="carForm('${c.id}')">${c.photo?`<img src="${c.photo}" alt="">`:'🚗'}</div>
+  <div class="card stcard">${badge(s.lvl)}${s.why.map(w=>`<div class="why"><span class="dot ${w.l}"></span>${esc(w.t)}</div>`).join('')}
+    ${open.map(o=>`<div style="margin-top:8px"><button class="chip" onclick="doneRec('${c.id}','${o.i.id}','${o.r.id}')">✓ Mark done: ${esc(o.r.d)}</button></div>`).join('')}</div></div>
+  ${schedHtml(c)}
+  ${miCard(c)}
+  <div class="stats"><div class="stat"><b>${invs.length}</b><span>Invoices</span></div><div class="stat"><b>${money(carTotal(c)).replace(/\.00$/,'')}</b><span>Total spent</span></div><div class="stat"><b>${est(c).rate?num(Math.round(est(c).rate*30)):'–'}</b><span>Mi / month</span></div></div>
+  ${info.length?`<div class="card">${info.map(([k,v])=>`<div class="row" style="padding:5px 0"><span class="sub">${k}</span><span style="text-align:right;word-break:break-all">${esc(v)}</span></div>`).join('')}</div>`:''}
+  ${topHtml(c)}
+  <h4>Invoices</h4>
+  <button class="btn block" onclick="invForm('${c.id}')">+ New invoice</button>
+  <div class="card" style="margin-top:12px">${invs.length?invs.map(i=>`<div class="rec" onclick="invForm('${c.id}','${i.id}')"><div class="row"><div><b>${esc(i.title||'Service')}</b>${i.no?` <span class="sub">#${esc(i.no)}</span>`:''}<div class="sub">${fmt(i.date)}${i.mileage?' · '+num(i.mileage)+' mi':''}${i.shop?' · '+esc(i.shop):''}</div><div class="sub">${pill(i)} ${(i.items||[]).length} item${(i.items||[]).length!==1?'s':''}${(i.photos||[]).length?' · 📷 '+i.photos.length:''}</div></div>
+    <div style="text-align:right"><div class="amt">${money(invTotal(i))}</div><button class="chip" style="margin-top:6px" onclick="event.stopPropagation();shareSheet('${c.id}','${i.id}')">Share</button></div></div></div>`).join(''):'<div class="empty" style="padding:16px">No invoices yet. Add parts, labor and what the shop recommends.</div>'}</div>
+  ${invs.length>1?`<button class="btn alt block" onclick="shareAll('${c.id}')">Share all invoices</button>`:''}
+  ${partsHtml(c)}<div class="acts"><button class="btn bad" onclick="del('${c.id}')">Delete car</button></div></main>`;
+}
+function render(){renderMain();drawNav()}
+const NAV=[['garage','Garage','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['insights','Insights','<path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/>'],['backup','Backup','<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>'],['settings','Settings','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>']];
+function drawNav(){$('#nav').innerHTML=NAV.map(([k,l,d])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')"><svg viewBox="0 0 24 24">${d}</svg><span>${l}</span></button>`).join('')}
+window.setTab=t=>{tab=t;view=null;scrollTo(0,0);render()};
+function pageHtml(){const T={insights:['Insights',insightsHtml],backup:['Backup',backupHtml],settings:['Settings',settingsHtml]}[tab];return `<header class="top"><span class="acc"></span><h1>${T[0]}</h1></header><main>${T[1]()}</main>`}
+function backupHtml(){return `<div class="card"><div class="sub">Last backup</div><b style="font-size:26px">${ago(meta.last)}</b><div class="sub" style="margin-top:4px">Save the file to Google Drive, email it to yourself or keep it in Files.</div></div>
+  <button class="btn block" onclick="saveBackup()">Save backup file</button>
+  <label>Restore from a backup file</label><button class="btn alt block" onclick="$('#rf').click()">Choose backup file</button>
+  <label for="imp">Or paste an old text backup</label><textarea id="imp" rows="3"></textarea><button class="btn alt block" style="margin-top:10px" onclick="applyBackup(val('imp'))">Restore pasted</button>`}
+let openRec={},rq='';
+const ALERT='<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>';
+const recMap=x=>({id:x.NHTSACampaignNumber,c:x.Component,s:x.Summary,q:x.Consequence,r:x.Remedy,d:x.ReportReceivedDate});
+function recallRows(c){
+  if(!c.recalls)return '';
+  const dn=c.recallDone||[],t=rq.toLowerCase().trim(),all=c.recalls.list.filter(x=>!t||[x.id,x.c,x.s].join(' ').toLowerCase().includes(t));
+  if(!all.length)return `<div class="sub" style="margin-top:8px">${t?'No match in this car\'s list. Tap Add to look up that number.':'No recalls found for this model year.'}</div>`;
+  return [...all.filter(x=>!dn.includes(x.id)),...all.filter(x=>dn.includes(x.id))].map(x=>{const d=dn.includes(x.id),o=!!openRec[x.id];
+    return `<div class="rrow ${d?'done':''}"><div class="rhead" onclick="recallTog('${c.id}','${esc(x.id)}')"><span class="mdot ${d?'ok':'yellow'}"></span><div style="min-width:0"><b>${esc(x.c||'Recall')}</b><div class="sub">#${esc(x.id)}${d?' · Done':''}</div></div><span class="chev">${o?'⌄':'›'}</span></div>`+
+    (o?`<div class="rbody">${x.s?`<p><b>What it is</b><br>${esc(x.s)}</p>`:''}${x.q?`<p><b>Risk</b><br>${esc(x.q)}</p>`:''}${x.r?`<p><b>Fix</b><br>${esc(x.r)}</p>`:''}${!x.s&&!x.q&&!x.r?'<p>No description saved yet. Tap Refresh to load it.</p>':''}<button class="btn ${d?'alt':''} block" onclick="recallDone('${c.id}','${esc(x.id)}')">${d?'Reopen':'Mark done'}</button></div>`:'')+`</div>`}).join('')}
+function recallCard(c){const rc=c.recalls,dn=c.recallDone||[],op=rc?rc.list.filter(x=>!dn.includes(x.id)).length:0;
+  return `<div class="card"><div class="mhead"><svg viewBox="0 0 24 24">${ALERT}</svg><b>Recalls</b>${rc&&rc.t?`<span class="cnt ${op?'y':'g'}">${op?op+' open':'None open'}</span>`:''}<button class="showall" onclick="recallCheck('${c.id}')">${rc&&rc.t?'Refresh':'Check now'}</button></div>
+  <div class="srch2"><input id="rq" placeholder="Search or add by recall number" value="${esc(rq)}" oninput="rq=this.value;$('#rlist').innerHTML=recallRows(cars.find(x=>x.id==='${c.id}'))"><button class="chip" onclick="recallFind('${c.id}')">Add</button></div>
+  <div id="rlist">${recallRows(c)}</div>
+  <div class="hint" style="margin-top:8px">${rc&&rc.t?`Checked ${ago(rc.t)} by model year. Confirm your VIN at nhtsa.gov/recalls.`:'Look up recalls for this year, make and model.'}</div></div>`}
+function topHtml(c){
+  return (c.phone?`<div class="two" style="margin-bottom:12px"><a class="btn alt" href="tel:${esc(c.phone)}">📞 Call${c.owner?' '+esc(c.owner.split(' ')[0]):''}</a><button class="btn alt" onclick="remindText('${c.id}')">💬 ${dueList(c).length?'Text reminder':'Text'}</button></div>`:'')+recallCard(c)}
+window.recallTog=(cid,id)=>{openRec[id]=!openRec[id];$('#rlist').innerHTML=recallRows(cars.find(x=>x.id===cid))};
+window.recallDone=(cid,id)=>{const c=cars.find(x=>x.id===cid),d=c.recallDone||[];c.recallDone=d.includes(id)?d.filter(x=>x!==id):[...d,id];save();render()};
+window.recallFind=async cid=>{const c=cars.find(x=>x.id===cid),n=($('#rq').value||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(n.length<5)return toast('Type a recall number like 16V123000');
+  const have=(c.recalls?c.recalls.list:[]).find(x=>String(x.id).toUpperCase()===n);
+  if(have){openRec[have.id]=true;rq=n;render();return}
+  try{const j=await(await fetch('https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber='+encodeURIComponent(n))).json(),x=(j.results||[])[0];
+    if(!x)return toast('No recall found with that number');
+    const rec={...recMap(x),man:true};c.recalls=c.recalls||{t:0,list:[]};c.recalls.list.push(rec);openRec[rec.id]=true;rq='';save();render();toast('Recall added')}
+  catch(e){toast('No internet connection')}};
+function partsHtml(c){
+  const ps=c.invoices.flatMap(i=>(i.items||[]).filter(x=>x.t!=='labor'&&x.d).map(x=>({...x,date:i.date,a:lineAmt(x,i)}))).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!ps.length)return '';const sh=showParts?ps:ps.slice(0,5);
+  return `<h4>Parts log</h4><div class="card">${sh.map(x=>`<div class="rec"><div class="row"><div><b>${esc(x.d)}</b>${x.n?`<div class="sub">${esc(x.n)}</div>`:''}<div class="sub">${fmt(x.date)}</div></div><span class="amt">${money(x.a)}</span></div></div>`).join('')}${ps.length>5?`<button class="chip" onclick="showParts=!showParts;render()">${showParts?'Show less':'Show all '+ps.length}</button>`:''}</div>`}
+async function checkRecalls(c,silent){
+  if(!(c.make&&c.model&&c.year))return silent||toast('Add year, make and model first');
+  try{const r=await fetch(`https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(c.make)}&model=${encodeURIComponent(c.model)}&modelYear=${encodeURIComponent(c.year)}`);
+    const j=await r.json();const lst=(j.results||[]).map(recMap),keep=(c.recalls?c.recalls.list:[]).filter(x=>x.man&&!lst.some(y=>y.id===x.id));c.recalls={t:Date.now(),list:[...lst,...keep]};save();render();if(!silent)toast(c.recalls.list.length+' recall(s) found')}
+  catch(e){if(!silent)toast('No internet connection')}}
+window.recallCheck=id=>checkRecalls(cars.find(x=>x.id===id));
+window.recallFixed=(id,rid)=>{const c=cars.find(x=>x.id===id);c.recallDone=[...(c.recallDone||[]),rid];save();render()};
+window.open_=id=>{view=id;rq='';scrollTo(0,0);render();const c=cars.find(x=>x.id===id);if(c&&(!c.recalls||Date.now()-c.recalls.t>30*864e5))checkRecalls(c,true)};
+
+/* ---------- sheets ---------- */
+function sheet(html){closeSheet();const d=document.createElement('div');d.className='sheet-bg';d.id='sh';d.innerHTML=`<div class="sheet">${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d)}
+window.closeSheet=()=>{const e=$('#sh');if(e)e.remove()};
+const val=id=>$('#'+id).value.trim();
+const fld=(id,l,v,t='text',x='')=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" ${x}>`;
+
+/* car form + photo */
+let photoDraft=null;
+function readPhoto(file,m=800,q=.8){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',q))};im.src=r.result};r.readAsDataURL(file)})}
+$('#pf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;photoDraft=await readPhoto(f);paintPhoto()});
+function paintPhoto(){const t=$('#ph');if(t)t.innerHTML=photoDraft?`<img src="${photoDraft}" alt="">`:'🚗'}
+window.pickPhoto=()=>$('#pf').click();
+window.rmPhoto=()=>{photoDraft='';paintPhoto()};
+window.carForm=id=>{
+  const c=cars.find(x=>x.id===id)||{};photoDraft=c.photo||'';specsDraft=null;lookedUp=c.vin||'';
+  sheet(`<h2>${id?'Edit car':'Add a car'}</h2>
+  <div class="photo-edit"><div class="thumb" id="ph"></div><div class="col"><button class="btn alt" onclick="pickPhoto()">Choose photo</button><button class="chip" onclick="rmPhoto()">Remove photo</button></div></div>
+  ${fld('f_name','Nickname (optional)',c.name,'text','placeholder="e.g. Daily driver"')}
+  <div class="two">${fld('f_year','Year',c.year,'number','inputmode="numeric" placeholder="2016"')}${fld('f_make','Make',c.make,'text','placeholder="Toyota"')}</div>
+  <div class="two">${fld('f_model','Model',c.model,'text','placeholder="Camry"')}${fld('f_color','Color',c.color)}</div>
+  ${fld('f_vin','VIN (17 characters)',c.vin,'text','maxlength="17" autocapitalize="characters" oninput="this.value=this.value.toUpperCase();vinCheck()"')}<div id="vh" class="hint"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="chip" onclick="lookedUp='';vinLookup()">Look up VIN</button><button class="chip" onclick="scanVin()">📷 Scan VIN</button></div>
+  <div class="two">${fld('f_plate','License plate',c.plate,'text','autocapitalize="characters"')}${fld('f_mi','Last confirmed mileage',c.mileage,'number','inputmode="numeric"')}</div>
+  <div class="two">${fld('f_reg','Registration expires',c.regExp,'date')}${fld('f_ins','Insurance expires',c.insExp,'date')}</div>
+  ${fld('f_insco','Insurance company / policy #',c.insCo)}
+  <div class="two">${fld('f_price','Purchase price ($)',c.price,'number','inputmode="decimal"')}${fld('f_buy','Purchase date',c.buyDate,'date')}</div>
+  <div class="two">${fld('f_owner','Owner name',c.owner)}${fld('f_phone','Owner phone',c.phone,'tel')}</div>
+  <label for="f_notes">Notes</label><textarea id="f_notes" rows="3">${esc(c.notes)}</textarea>
+  <label class="chk"><input type="checkbox" id="f_sched" ${c.noSched?'':'checked'}> Show maintenance checklist</label>
+  <div class="acts"><button class="btn alt" onclick="closeSheet()">Cancel</button><button class="btn" onclick="saveCar('${id||''}')">Save car</button></div>`);
+  paintPhoto();vinCheck();
+};
+let specsDraft=null,lookedUp='';
+window.vinCheck=()=>{const v=$('#f_vin').value,h=$('#vh');
+  if(!v){h.textContent='Enter the VIN and your car details fill in automatically.';h.className='hint'}
+  else if(v.length<17||/[IOQ]/.test(v)){h.textContent=v.length<17?`${v.length}/17 characters`:'VINs never contain I, O or Q';h.className='hint bad'}
+  else if(lookedUp!==v)vinLookup();
+  else{h.textContent='Looks good ✓';h.className='hint'}};
+window.vinLookup=async()=>{
+  const v=$('#f_vin').value,h=$('#vh');
+  if(v.length!==17||/[IOQ]/.test(v)){h.textContent='Enter all 17 characters first';h.className='hint bad';return}
+  lookedUp=v;h.textContent='Looking up your car…';h.className='hint';
+  try{const sp=await decodeVin(v);if($('#f_vin').value!==v)return;
+    if(!sp){h.textContent="Couldn't find this VIN. Check it, or fill in the details by hand.";h.className='hint bad';return}
+    specsDraft={vin:v,...sp};
+    if(sp.year)$('#f_year').value=sp.year;if(sp.make)$('#f_make').value=sp.make;if(sp.model)$('#f_model').value=sp.model;
+    h.textContent='✓ '+specLine(sp)+'. Maintenance schedule matched to this car.';h.className='hint'}
+  catch(e){lookedUp='';h.textContent='No internet. Fill in the details by hand, or tap Look up VIN when you are back online.';h.className='hint bad'}};
+window.saveCar=id=>{
+  const d={name:val('f_name'),year:val('f_year'),make:val('f_make'),model:val('f_model'),color:val('f_color'),vin:val('f_vin'),plate:val('f_plate'),mileage:val('f_mi'),regExp:val('f_reg'),insExp:val('f_ins'),insCo:val('f_insco'),price:val('f_price'),buyDate:val('f_buy'),notes:val('f_notes'),owner:val('f_owner'),phone:val('f_phone'),photo:photoDraft,noSched:!$('#f_sched').checked}
+  if(specsDraft){d.specs=specsDraft;d.schedule=undefined};
+  if(!d.name&&!d.make&&!d.model)return toast('Add a nickname, make or model');
+  let c=cars.find(x=>x.id===id);const prev=c&&c.mileage;
+  if(c)Object.assign(c,d);else{c={id:uid(),invoices:[],...d};cars.push(c);view=c.id}
+  if(d.mileage&&String(prev||'')!==d.mileage)addRead(c,d.mileage,today());
+  save();closeSheet();render();toast('Saved')};
+
+/* scheduled maintenance checklist */
+const LBL={oil:'Oil & Filter',rot:'Tire Rotation',brk:'Brake Check',cab:'Cabin Filter',air:'Air Filter',bf:'Brake Fluid',atf:'Trans Fluid',cool:'Coolant',plug:'Spark Plugs',fuel:'Fuel Filter',diff:'Diff Fluid',hv:'Inverter Coolant'};
+const ICO={oil:'<path d="M4 12h11l4-3M7 12V9h4M6 12v5a1 1 0 001 1h8a1 1 0 001-1v-5M19 12c0 0-1.500 2-1.500 3a1.500 1.500 0 003 0c0-1-1.500-3-1.500-3z"/>',
+ rot:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>',
+ brk:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.500"/><path d="M17 6a8 8 0 013 6"/>',
+ cab:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10l6-6M4 16l12-12M8 20L20 8M14 20l6-6"/>',
+ air:'<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7v10M11 7v10M15 7v10"/>',
+ bf:'<path d="M12 3s6 6.500 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/>',
+ atf:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>',
+ cool:'<path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/>',
+ plug:'<path d="M10 3v4M14 3v4M8 7h8v5l-2 3v4h-4v-4l-2-3z"/>',
+ fuel:'<rect x="7" y="4" width="10" height="16" rx="3"/><path d="M7 9h10M7 15h10"/>',
+ diff:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4v16"/>',
+ hv:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+ def:'<path d="M14.700 6.300a4 4 0 00-5.400 5.100L3 17.700V21h3.300l6.300-6.300a4 4 0 005.100-5.400l-2.700 2.700-2.400-.6-.6-2.400z"/>'};
+function schedHtml(c){
+  if(c.noSched)return '';
+  const rows=scheduleFor(c).map(it=>({it,t:sched(c,it)})),RK={red:0,yellow:1,ok:2},have=!!curMi(c);
+  rows.sort((a,b)=>RK[a.t.st]-RK[b.t.st]||(a.t.left??1e9)-(b.t.left??1e9));
+  const list=showSched?rows:rows.slice(0,4);
+  const sub=({it,t})=>!have?`<span>Every ${it.i%1000===0?it.i/1000+'k':num(it.i)} mi</span>`:t.st==='red'?`<span class="n1">Overdue</span><span>was ${num(t.next)}</span>`:`<span class="n1">${t.logged?'':'~'}${num(t.next)} mi</span><span>${etaD(t)||'Every '+(it.i%1000===0?it.i/1000+'k':num(it.i))+' mi'}</span>`;
+  return `<div class="card"><div class="mhead"><svg viewBox="0 0 24 24">${ICO.def}</svg><b>Maintenance</b><button class="showall" onclick="togSched()">${showSched?'Show less ‹':'Show all ›'}</button></div>
+  <div class="mgrid">${list.map(r=>`<div class="mtile ${r.t.st==='ok'?'':r.t.st}" onclick="schedSheet('${c.id}','${r.it.k}')"><svg viewBox="0 0 24 24">${ICO[r.it.k]||ICO.def}</svg><b>${esc(LBL[r.it.k]||r.it.n)}</b>${sub(r)}</div>`).join('')}</div>
+  ${have?'':'<div class="hint" style="margin-top:8px">Add the current mileage (Edit) to see what is due.</div>'}</div>`;
+}
+window.togSched=()=>{showSched=!showSched;render()};
+window.schedQuick=(e,cid,k)=>{e.stopPropagation();
+  const c=cars.find(x=>x.id===cid),it=scheduleFor(c).find(x=>x.k===k),t=sched(c,it);
+  if(!curMi(c)||(t.logged&&t.st==='ok'))return schedSheet(cid,k);
+  c.sched=c.sched||{};c.sched[k]={m:curMi(c),d:today()};refreshMi(c);save();render();toast(`${it.n} done at ${num(curMi(c))} mi`)};
+window.schedSheet=(cid,k)=>{
+  const c=cars.find(x=>x.id===cid),it=scheduleFor(c).find(x=>x.k===k),L=(c.sched||{})[k],t=sched(c,it),inv=L&&L.inv&&c.invoices.find(x=>x.id===L.inv);
+  sheet(`<h2>${esc(it.n)}</h2><div class="sub">${it.f?`First at ${num(it.f)} mi, then every ${num(it.i)} mi`:`Every ${num(it.i)} mi`}</div>
+  <div class="card" style="margin-top:12px"><div class="sub">${L?`Last done at ${num(L.m)} mi on ${fmt(L.d)}${inv?' (invoice'+(inv.no?' #'+esc(inv.no):'')+')':L.manual?' (manual override)':''}`:'No service logged yet'}</div><b>Next at ${num(t.next)} mi${etaS(t)}</b></div>
+  <button class="btn block" onclick="closeSheet();invForm('${cid}',null,'${k}')">Log it with a new invoice</button>
+  <h4>Or override without an invoice</h4><div class="hint" style="margin:-4px 0 4px">Marks it done and resets the light.</div>
+  ${fld('s_mi','Done at mileage',curMi(c),'number','inputmode="numeric"')}${fld('s_d','Date done',today(),'date')}
+  <div class="acts"><button class="btn alt" onclick="schedSave('${cid}','${k}')">Override: mark done</button></div>
+  ${L?`<div class="acts"><button class="btn bad" onclick="schedClear('${cid}','${k}')">Clear (not done)</button></div>`:''}
+  ${fld('s_int','Repeat every (miles)',it.i,'number','inputmode="numeric"')}
+  <div class="acts"><button class="btn alt" onclick="schedInt('${cid}','${k}')">Save interval</button><button class="btn alt" onclick="schedReset('${cid}')">Reset all to estimate</button></div>`)};
+window.schedSave=(cid,k)=>{const c=cars.find(x=>x.id===cid),m=val('s_mi');if(!m)return toast('Enter the mileage');
+  c.sched=c.sched||{};c.sched[k]={m,d:val('s_d')||today(),manual:1,est:(+m===curMi(c)&&est(c).est)};refreshMi(c);save();closeSheet();render();toast('Saved')};
+window.schedClear=(cid,k)=>{delete cars.find(x=>x.id===cid).sched[k];save();closeSheet();render()};
+window.schedInt=(cid,k)=>{const c=cars.find(x=>x.id===cid),n=+val('s_int');if(!(n>0))return toast('Enter a mileage interval');
+  c.schedule=JSON.parse(JSON.stringify(scheduleFor(c)));c.schedule.find(x=>x.k===k).i=n;save();closeSheet();render();toast('Interval saved')};
+window.schedReset=cid=>{if(!confirm('Reset every interval to the estimate for this car?'))return;cars.find(x=>x.id===cid).schedule=undefined;save();closeSheet();render()};
+
+/* invoice form */
+let draft=null,draftCid=null;
+const KW={oil:/oil/i,rot:/rotat/i,brk:/brake (check|inspect)|inspect\w* .*brake/i,cab:/cabin/i,air:/^(?!.*cabin).*(engine air|air filter)/i,bf:/brake fluid/i,atf:/transmission|cvt|\batf\b/i,cool:/coolant|antifreeze/i,plug:/spark plug/i,fuel:/fuel filter/i,diff:/differential|transfer case/i,hv:/inverter/i};
+function doneChips(){const c=cars.find(x=>x.id===draftCid),el=$('#dchips');if(!el)return;el.innerHTML=c.noSched?'<span class="sub">Checklist is off for this car.</span>':scheduleFor(c).map(it=>`<button class="chip ${draft.done.includes(it.k)?'on':''}" onclick="togDone('${it.k}')">${esc(it.n)}</button>`).join('')}
+window.togDone=k=>{const a=draft.done,i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);doneChips()};
+window.autoDone=()=>{const c=cars.find(x=>x.id===draftCid);if(c.noSched)return;const keys=scheduleFor(c).map(x=>x.k);
+  draft.items.forEach(x=>{keys.forEach(k=>{if(KW[k]&&KW[k].test(x.d||'')&&!draft.done.includes(k))draft.done.push(k)})});doneChips()};
+function stChips(){$('#stseg').innerHTML=Object.keys(ST).map(k=>`<button class="chip ${draft.status===k?'on':''}" onclick="draft.status='${k}';stChips()">${ST[k]}</button>`).join(' ')}
+window.invForm=(cid,iid,pre)=>{
+  const c=cars.find(x=>x.id===cid),ex=c.invoices.find(x=>x.id===iid),B=meta.biz;
+  draft=ex?JSON.parse(JSON.stringify(ex)):{id:uid(),date:today(),mileage:'',shop:'',title:'',items:[{d:'',p:'',h:'',t:'part'}],recs:[],nextMiles:'',nextDate:'',status:'done',photos:[],rate:B.rate,mk:B.mk,tax:B.tax,taxL:!!B.taxL,no:B.prefix+B.next,fresh:1};
+  draft.items=draft.items||[];draft.recs=draft.recs||[];draft.photos=draft.photos||[];draftCid=cid;
+  draft.done=ex?Object.keys(c.sched||{}).filter(k=>c.sched[k].inv===ex.id):[];
+  if(pre){draft.done.push(pre);const it=scheduleFor(c).find(x=>x.k===pre);if(it&&!draft.title)draft.title=it.n}
+  sheet(`<h2>${ex?'Edit invoice':'New invoice'}${draft.no?' #'+esc(draft.no):''}</h2>
+  <div id="stseg" style="margin-bottom:6px"></div>
+  ${fld('i_title','Title (optional)',draft.title,'text','placeholder="e.g. Oil change"')}
+  <div class="two">${fld('i_date','Date',draft.date,'date')}${fld('i_mi','Odometer reading',draft.mileage,'number',`inputmode="numeric" placeholder="${curMi(c)?'Est. '+num(curMi(c)):'Miles'}"`)}</div>
+  ${fld('i_shop','Shop / who did it',draft.shop)}
+  <h4>Parts & labor</h4>
+  <div class="three"><div><label>Labor $/hr</label><input type="number" inputmode="decimal" value="${esc(draft.rate)}" oninput="draft.rate=this.value;items()"></div><div><label>Markup %</label><input type="number" inputmode="decimal" value="${esc(draft.mk)}" oninput="draft.mk=this.value;tot()"></div><div><label>Tax %</label><input type="number" inputmode="decimal" value="${esc(draft.tax)}" oninput="draft.tax=this.value;tot()"></div></div>
+  <label class="chk"><input type="checkbox" ${draft.taxL?'checked':''} onchange="draft.taxL=this.checked;tot()"> Tax labor too</label>
+  <div id="items" style="margin-top:10px"></div>
+  <div class="two"><button class="chip" onclick="addItem('part')">+ Add part</button><button class="chip" onclick="addItem('labor')">+ Add labor</button></div>
+  <div id="tot"></div>
+  <h4>Maintenance completed</h4><div class="hint" style="margin:-4px 0 8px">Tap what this visit covered. Those items reset and the light updates when you save.</div><div id="dchips" class="chipwrap"></div>
+  <h4>Photos</h4><div class="phs" id="iph"></div><button class="chip" onclick="$('#pf2').click()">+ Add photos</button>
+  <h4>Next service (optional)</h4>
+  <div class="two">${fld('i_nm','At mileage',draft.nextMiles,'number','inputmode="numeric" placeholder="185000"')}${fld('i_nd','Or by date',draft.nextDate,'date')}</div>
+  <h4>Recommended work</h4><div class="hint" style="margin:-4px 0 10px">Things the shop says need attention. They turn the car's light yellow or red until you mark them done.</div>
+  <div id="recs"></div><button class="chip" onclick="addRec()">+ Add recommendation</button>
+  <div class="acts"><button class="btn alt" onclick="closeSheet()">Cancel</button><button class="btn" onclick="saveInv('${cid}')">Save invoice</button></div>
+  <div class="acts"><button class="btn alt" onclick="saveInv('${cid}',1)">Save & share</button>${ex?`<button class="btn bad" onclick="delInv('${cid}','${iid}')">Delete</button>`:''}</div>`);
+  stChips();items();recs();paintIph();doneChips();
+};
+function items(){$('#items').innerHTML=draft.items.map((it,k)=>{const L=it.t==='labor',H=L&&+draft.rate>0,f=H?'h':'p';return `<div class="irow"><input placeholder="${L?'Labor description':'Part / item'}" value="${esc(it.d)}" oninput="draft.items[${k}].d=this.value" onchange="autoDone()"><input type="number" inputmode="decimal" placeholder="${H?'hours':'$'}" value="${esc(it[f])}" oninput="draft.items[${k}].${f}=this.value;tot()"><button class="x" onclick="rmItem(${k})">✕</button>${L?'':`<input class="pn" placeholder="Part #, supplier, warranty (optional)" value="${esc(it.n)}" oninput="draft.items[${k}].n=this.value">`}</div>`}).join('');tot()}
+function tot(){const s=sums(draft),t=invTax(draft);$('#tot').innerHTML=(t>0?`<div class="row sub" style="padding:6px 2px"><span>Subtotal</span><span>${money(s.p+s.l)}</span></div><div class="row sub" style="padding:0 2px"><span>Tax</span><span>${money(t)}</span></div>`:'')+`<div class="total"><span>Total</span><span>${money(invTotal(draft))}</span></div>`}
+window.addItem=t=>{draft.items.push({d:t==='labor'?'Labor':'',p:'',h:'',t});items()};
+window.rmItem=k=>{draft.items.splice(k,1);items()};
+function paintIph(){const el=$('#iph');if(el)el.innerHTML=draft.photos.map((p,k)=>`<div class="ph"><img src="${p}" alt=""><button onclick="draft.photos.splice(${k},1);paintIph()">✕</button></div>`).join('')}
+$('#pf2').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)draft.photos.push(await readPhoto(f,640,.7));paintIph()});
+function recs(){$('#recs').innerHTML=draft.recs.map((r,i)=>`<div class="irow2"><input placeholder="e.g. Front brake pads worn" value="${esc(r.d)}" oninput="draft.recs[${i}].d=this.value"><button class="x" onclick="rmRec(${i})">✕</button>
+  <div class="seg"><button class="${r.s==='caution'?'on y':''}" onclick="sev(${i},'caution')">Caution</button><button class="${r.s==='urgent'?'on r':''}" onclick="sev(${i},'urgent')">Immediately</button></div></div>`).join('')}
+window.addRec=()=>{draft.recs.push({id:uid(),d:'',s:'caution',done:false});recs()};
+window.rmRec=i=>{draft.recs.splice(i,1);recs()};
+window.sev=(i,s)=>{draft.recs[i].s=s;recs()};
+window.saveInv=(cid,thenShare)=>{
+  const c=cars.find(x=>x.id===cid);
+  Object.assign(draft,{title:val('i_title'),date:val('i_date'),mileage:val('i_mi'),shop:val('i_shop'),nextMiles:val('i_nm'),nextDate:val('i_nd')});
+  draft.items=draft.items.filter(x=>x.d.trim()||x.p||x.h);draft.recs=draft.recs.filter(x=>x.d.trim());
+  if(!draft.date)return toast('Pick a date');
+  if(!draft.items.length)return toast('Add at least one item');
+  if(draft.fresh){delete draft.fresh;meta.biz.next=(+meta.biz.next||1000)+1;saveMeta()}
+  const k=c.invoices.findIndex(x=>x.id===draft.id);if(k>=0)c.invoices[k]=draft;else c.invoices.push(draft);
+  c.sched=c.sched||{};
+  Object.keys(c.sched).forEach(sk=>{if(c.sched[sk].inv===draft.id&&!draft.done.includes(sk))delete c.sched[sk]});
+  draft.done.forEach(sk=>{const L=c.sched[sk];if(!L||L.inv===draft.id||L.d<=draft.date)c.sched[sk]={m:draft.mileage||String(curMi(c)),d:draft.date,inv:draft.id,est:!draft.mileage}});
+  refreshMi(c);
+  save();closeSheet();render();toast('Saved');if(thenShare)shareSheet(cid,draft.id)};
+window.delInv=(cid,iid)=>{if(!confirm('Delete this invoice?'))return;const c=cars.find(x=>x.id===cid);c.invoices=c.invoices.filter(x=>x.id!==iid);Object.keys(c.sched||{}).forEach(sk=>{if(c.sched[sk].inv===iid)delete c.sched[sk]});save();closeSheet();render()};
+window.doneRec=(cid,iid,rid)=>{const r=cars.find(x=>x.id===cid).invoices.find(x=>x.id===iid).recs.find(x=>x.id===rid);r.done=true;save();render();toast('Marked done')};
+window.del=id=>{if(!confirm('Delete this car and all its invoices?'))return;cars=cars.filter(x=>x.id!==id);view=null;save();render()};
+
+/* ---------- sharing ---------- */
+function invText(c,i){
+  const B=meta.biz,L=[];
+  if(B.shop)L.push(B.shop+(B.phone?' · '+B.phone:''));
+  L.push((i.status==='estimate'?'ESTIMATE':'VEHICLE INVOICE')+(i.no?' #'+i.no:''));
+  if(i.nextMiles||i.nextDate)L.push('Next service: '+[i.nextMiles&&num(i.nextMiles)+' mi',fmt(i.nextDate)].filter(Boolean).join(' or '));
+  L.push([c.year,c.make,c.model,c.color].filter(Boolean).join(' ')+(c.vin?' VIN: '+c.vin:''));
+  if(i.mileage)L.push('Mileage: '+num(i.mileage)+' mi');
+  (i.items||[]).forEach(x=>{const a=lineAmt(x,i);L.push(x.d+(x.t==='labor'&&+i.rate>0&&x.h?` (${x.h} hrs)`:'')+((a>0||(x.p!==''&&x.p!=null))?' - '+money(a):''))});
+  if(invTax(i)>0)L.push(`Tax (${i.tax}%) - ${money(invTax(i))}`);
+  L.push('TOTAL: '+money(invTotal(i))+(i.status==='paid'?' (PAID)':''));
+  const rc=(i.recs||[]).filter(r=>!r.done);
+  if(rc.length)L.push('Recommended:\n'+rc.map(r=>`- ${r.d} (${r.s==='urgent'?'Immediately':'Caution'})`).join('\n'));
+  return L.filter(Boolean).join('\n\n');
+}
+function pdfInv(c,i){
+  const D=new window.jspdf.jsPDF({unit:'pt',format:'letter'}),B=meta.biz,R=558;let y=56;
+  const tx=(t,x,o={})=>{D.setFont('helvetica',o.b?'bold':'normal');D.setFontSize(o.s||11);D.text(String(t),x,y,{align:o.a||'left'})};
+  const ln=(h=16)=>{y+=h;if(y>730){D.addPage();y=56}};
+  tx(B.shop||'Vehicle Invoice',54,{b:1,s:20});tx((i.status==='estimate'?'ESTIMATE':'INVOICE')+(i.no?' #'+i.no:''),R,{b:1,s:14,a:'right'});ln(18);
+  if(B.phone)tx(B.phone,54);tx(fmt(i.date),R,{a:'right'});ln(30);
+  tx([c.year,c.make,c.model,c.color].filter(Boolean).join(' '),54,{b:1,s:13});ln();
+  if(c.vin){tx('VIN: '+c.vin,54);ln()}if(i.mileage){tx('Mileage: '+num(i.mileage)+' mi',54);ln()}
+  if(c.owner){tx('Customer: '+c.owner+(c.phone?' - '+c.phone:''),54);ln()}
+  ln(6);D.line(54,y,R,y);ln(18);
+  (i.items||[]).forEach(x=>{const a=lineAmt(x,i),d=x.d+(x.t==='labor'&&+i.rate>0&&x.h?` (${x.h} hrs)`:'');
+    D.splitTextToSize(d,400).forEach((t,k)=>{tx(t,54);if(!k)tx(money(a),R,{a:'right'});ln(15)})});
+  ln(2);D.line(54,y,R,y);ln(18);
+  if(invTax(i)>0){tx(`Tax (${i.tax}%)`,54);tx(money(invTax(i)),R,{a:'right'});ln(18)}
+  tx('TOTAL',54,{b:1,s:14});tx(money(invTotal(i))+(i.status==='paid'?'  PAID':''),R,{b:1,s:14,a:'right'});ln(28);
+  const rc=(i.recs||[]).filter(r=>!r.done);
+  if(rc.length){tx('Recommended work',54,{b:1});ln();rc.forEach(r=>{tx('- '+r.d+' ('+(r.s==='urgent'?'Immediately':'Caution')+')',54);ln(15)})}
+  if(+i.nextMiles||i.nextDate){ln(6);tx('Next service: '+[i.nextMiles&&num(i.nextMiles)+' mi',fmt(i.nextDate)].filter(Boolean).join(' or '),54)}
+  return D.output('datauristring').split(',')[1];
+}
+async function shareFile(name,data,b64,title){
+  const F=plug('Filesystem'),S=plug('Share');
+  try{if(F&&S){const r=await F.writeFile({path:name,data,directory:'CACHE',...(b64?{}:{encoding:'utf8'})});await S.share({title,files:[r.uri]});return true}}
+  catch(e){if(/cancel|abort|dismiss/i.test(String(e&&(e.message||e))))return false}
+  const blob=b64?new Blob([Uint8Array.from(atob(data),x=>x.charCodeAt(0))]):new Blob([data]);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();return true}
+async function send(t){
+  const S=plug('Share');
+  try{if(S){await S.share({title:'Vehicle invoice',text:t});return}
+      if(navigator.share){await navigator.share({title:'Vehicle invoice',text:t});return}}catch(e){if(e&&/cancel|abort/i.test(e.name+e.message))return}
+  copy(t)}
+window.shareSheet=(cid,iid)=>sheet(`<h2>Share invoice</h2><div class="acts"><button class="btn" onclick="closeSheet();shareInv('${cid}','${iid}')">As text</button><button class="btn" onclick="closeSheet();sharePdf('${cid}','${iid}')">As PDF</button></div>`);
+window.shareInv=(cid,iid)=>{const c=cars.find(x=>x.id===cid);send(invText(c,c.invoices.find(x=>x.id===iid)))};
+window.sharePdf=(cid,iid)=>{const c=cars.find(x=>x.id===cid),i=c.invoices.find(x=>x.id===iid);
+  try{shareFile(`Invoice-${i.no||i.date}.pdf`,pdfInv(c,i),true,'Invoice')}catch(e){toast('PDF not available, sharing text instead');shareInv(cid,iid)}};
+window.shareAll=cid=>{const c=cars.find(x=>x.id===cid);send([...c.invoices].sort(byDate).map(i=>invText(c,i)).join('\n\n----------\n\n'))};
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied to clipboard')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Copied to clipboard')}}
+window.copy=copy;
+
+/* ---------- backup ---------- */
+window.backup=()=>sheet(`<h2>Backup</h2><p class="sub">Last backup: <b>${ago(meta.last)}</b>. Save the file to Google Drive, email it to yourself or keep it in Files.</p>
+  <button class="btn block" onclick="saveBackup()">Save backup file</button>
+  <label>Restore from a backup file</label><button class="btn alt block" onclick="$('#rf').click()">Choose backup file</button>
+  <label for="imp">Or paste an old text backup</label><textarea id="imp" rows="3"></textarea>
+  <div class="acts"><button class="btn alt" onclick="closeSheet()">Close</button><button class="btn" onclick="applyBackup(val('imp'))">Restore pasted</button></div>`);
+window.saveBackup=async()=>{const ok=await shareFile(`my-garage-backup-${today()}.json`,JSON.stringify({app:'mygarage',v:2,biz:meta.biz,cars}),false,'My Garage backup');
+  if(ok){meta.last=Date.now();saveMeta();closeSheet();render();toast('Backup saved')}};
+window.applyBackup=txt=>{try{const j=JSON.parse(txt),a=Array.isArray(j)?j:j.cars;if(!Array.isArray(a))throw 0;
+  if(!confirm(`Replace current data with this backup (${a.length} cars)?`))return;
+  a.forEach(c=>{c.invoices=c.invoices||[];c.invoices.forEach(i=>{i.status=i.status||'paid'});if(+c.mileage&&!c.reads)c.reads=[{m:+c.mileage,d:c.mileageDate||new Date().toISOString().slice(0,10)}]});cars=a;if(j.biz)meta.biz={...meta.biz,...j.biz};
+  save();saveMeta();closeSheet();view=null;render();toast('Restored')}catch(e){toast("That doesn't look like a backup")}};
+$('#rf').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>applyBackup(r.result);r.readAsText(f)});
+
+/* ---------- settings ---------- */
+function settingsHtml(){const B=meta.biz;return(`<p class="sub">Shown on every shared invoice and used as defaults for new ones.</p>
+  ${fld('b_shop','Shop or business name',B.shop)}${fld('b_phone','Phone',B.phone,'tel')}
+  <div class="three">${fld('b_rate','Labor $/hr',B.rate,'number','inputmode="decimal"')}${fld('b_mk','Parts markup %',B.mk,'number','inputmode="decimal"')}${fld('b_tax','Sales tax %',B.tax,'number','inputmode="decimal"')}</div>
+  <label class="chk"><input type="checkbox" id="b_taxL" ${B.taxL?'checked':''}> Tax labor too</label>
+  <div class="two">${fld('b_pre','Invoice prefix',B.prefix)}${fld('b_next','Next number',B.next,'number')}</div>
+  <h4>Phone reminders</h4><div class="hint">Alerts for registration, insurance and service dates, plus backup nudges.</div>
+  <button class="btn alt block" style="margin-top:8px" onclick="enableNotify()">${meta.notify?'Reminders are on (tap to refresh)':'Turn on reminders'}</button>
+  <div class="acts"><button class="btn" onclick="saveSettings()">Save settings</button></div>`)}
+window.saveSettings=()=>{meta.biz={shop:val('b_shop'),phone:val('b_phone'),rate:val('b_rate'),mk:val('b_mk'),tax:val('b_tax'),taxL:$('#b_taxL').checked,prefix:val('b_pre'),next:+val('b_next')||1001};saveMeta();closeSheet();toast('Saved')};
+
+/* ---------- reminders ---------- */
+window.enableNotify=async()=>{const N=plug('LocalNotifications');if(!N)return toast('Reminders work in the installed app');
+  try{const p=await N.requestPermissions();if(p.display!=='granted')return toast('Notifications are blocked in phone settings');meta.notify=true;saveMeta();syncReminders();toast('Reminders on')}catch(e){toast('Could not turn on reminders')}};
+async function syncReminders(){
+  const N=plug('LocalNotifications');if(!N||!meta.notify)return;
+  try{const p=await N.getPending();if(p.notifications.length)await N.cancel({notifications:p.notifications});
+    const L=[],now=new Date();let id=1;
+    const add=(title,body,d)=>{if(d>now&&L.length<60)L.push({id:id++,title,body,schedule:{at:d}})};
+    cars.forEach(c=>{const last=[...c.invoices].sort(byDate)[0];
+      [['Registration',c.regExp],['Insurance',c.insExp],['Next service',last&&last.nextDate]].forEach(([l,d])=>{if(!d)return;
+        [7,0].forEach(b=>{const t=new Date(d+'T09:00');t.setDate(t.getDate()-b);add(carName(c),b?`${l} is due in a week`:`${l} is due today`,t)})})});
+    cars.forEach(c=>{if(!c.noSched)scheduleFor(c).forEach(it=>{const t=sched(c,it);if(t.st==='ok'&&t.enter!=null){
+      [7,0].forEach(b=>{const d=new Date(Date.now()+t.enter*864e5);d.setDate(d.getDate()-b);d.setHours(9,0,0,0);
+        add(carName(c),b?`${it.n} will be due soon in about a week. Text the customer?`:`${it.n} is now due soon. Text the customer?`,d)})}})});
+    if(cars.length){const t=new Date((meta.last||Date.now())+14*864e5);t.setHours(9,0,0,0);if(t<=now){t.setTime(now.getTime());t.setDate(t.getDate()+1);t.setHours(9,0,0,0)}add('My Garage','Time to back up your garage',t)}
+    if(L.length)await N.schedule({notifications:L})}catch(e){}}
+
+/* ---------- earnings summary ---------- */
+function insightsHtml(){
+  let paid=0,owed=0,open=0;const mo={},per={},ym=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  cars.forEach(c=>c.invoices.forEach(i=>{const t=invTotal(i);
+    if(i.status==='paid'){paid+=t;const k=(i.date||'').slice(0,7);mo[k]=(mo[k]||0)+t;per[carName(c)]=(per[carName(c)]||0)+t}
+    else if(i.status==='done')owed+=t;else open+=t}));
+  const ks=[];for(let k=5;k>=0;k--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-k);ks.push(ym(d))}
+  const mx=Math.max(1,...ks.map(k=>mo[k]||0)),top=Object.entries(per).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  return(`<div class="stats"><div class="stat"><b>${money(paid).replace(/\.00$/,'')}</b><span>Paid</span></div><div class="stat"><b>${money(owed).replace(/\.00$/,'')}</b><span>Unpaid</span></div><div class="stat"><b>${money(open).replace(/\.00$/,'')}</b><span>Pending</span></div></div>
+  <h4>Paid by month</h4>${ks.map(k=>`<div class="brow"><b>${new Date(k+'-01T00:00').toLocaleDateString(undefined,{month:'short'})}</b><div class="bar"><span style="width:${(mo[k]||0)/mx*100}%"></span></div><span>${money(mo[k]||0).replace(/\.00$/,'')}</span></div>`).join('')}
+  ${top.length?`<h4>Top cars</h4>${top.map(([n,v])=>`<div class="row" style="padding:4px 0"><span>${esc(n)}</span><b>${money(v)}</b></div>`).join('')}`:''}
+  <div class="hint" style="margin-top:12px">Unpaid = invoices marked Done. Pending = estimates and in-progress jobs.</div>
+  `)}
+
+/* ---------- VIN scanner ---------- */
+window.scanVin=async()=>{const B=plug('BarcodeScanner');if(!B)return toast('Scanning works in the installed app');
+  try{await B.requestPermissions();
+    try{const a=await B.isGoogleBarcodeScannerModuleAvailable();if(!a.available){toast('Setting up scanner…');await B.installGoogleBarcodeScannerModule()}}catch(e){}
+    const r=await B.scan(),t=String(((r.barcodes||[])[0]||{}).rawValue||'').toUpperCase(),m=t.match(/[A-HJ-NPR-Z0-9]{17}/);
+    if(!m)return toast('No VIN found in that code');
+    $('#f_vin').value=m[0];lookedUp='';vinCheck()}catch(e){toast('Could not scan. Type the VIN instead.')}};
+render();syncReminders();
+</script>
+</body>
+</html>
